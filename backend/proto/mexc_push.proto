@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package mexc;
+
+// Minimal subset of MEXC's spot public WS push schema -- the miniTicker and
+// limit-depth channels this app subscribes to. Field numbers must match
+// MEXC's real wire format; miniTicker verified live against production
+// traffic on 2026-07-08, publicLimitDepths field numbers (302/303 on the
+// wrapper's oneof-by-convention, message shape) taken from MEXC's published
+// https://github.com/mexcdevelop/websocket-proto schema.
+
+message PublicMiniTickerV3Api {
+  string symbol = 1;
+  string price = 2;
+  string rate = 3;
+  string zonedRate = 4;
+  string high = 5;
+  string low = 6;
+  string volume = 7;
+  string quantity = 8;
+}
+
+message PublicLimitDepthV3ApiItem {
+  string price = 1;
+  string quantity = 2;
+}
+
+message PublicLimitDepthsV3Api {
+  repeated PublicLimitDepthV3ApiItem asks = 1;
+  repeated PublicLimitDepthV3ApiItem bids = 2;
+  string eventType = 3;
+  string version = 4;
+  int64 lastOrderCreateTime = 5;
+}
+
+message PushDataV3ApiWrapper {
+  string channel = 1;
+  string symbol = 3;
+  int64 sendTime = 6;
+  PublicMiniTickerV3Api publicMiniTicker = 309;
+  PublicLimitDepthsV3Api publicLimitDepths = 303;
+}

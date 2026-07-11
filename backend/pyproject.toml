@@ -1,0 +1,25 @@
+[project]
+name = "spreads-backend"
+version = "0.1.0"
+description = "Local CEX spread scanner backend"
+requires-python = ">=3.12"
+dependencies = [
+    "aiosqlite>=0.20",
+    "ccxt>=4.5.64",
+    "fastapi>=0.139.0",
+    "httpx>=0.28.1",
+    "orjson>=3.11.9",
+    "protobuf>=7.35.1",
+    "sqlalchemy[asyncio]>=2.0",
+    "uvicorn[standard]>=0.50.2",
+    "websockets>=16.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
